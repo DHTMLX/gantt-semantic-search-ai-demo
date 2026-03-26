@@ -136,7 +136,7 @@ window.addEventListener("DOMContentLoaded", () => {
     ];
 
     function getColumns() {
-        var columns = [{ name: "text", label: "Task name", resize: true, width: 300, tree: true, align: "left" }];
+        const columns = [{ name: "text", label: "Task name", resize: true, width: 300, tree: true, align: "left" }];
 
         if (document.body.offsetWidth >= 1080) {
             columns.push({ name: "start_date", label: "Start time", resize: true, width: 130, align: "center" })
