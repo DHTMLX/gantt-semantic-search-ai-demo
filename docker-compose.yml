@@ -1,0 +1,34 @@
+services:
+
+  ollama:
+    build: ./ollama
+    container_name: ollama_server
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama  
+
+  backend:
+    build: ./backend
+    container_name: backend_server
+    ports:
+      - "11435:11435"
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    depends_on:
+      - ollama
+    command:
+      - python
+      - main.py
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_server
+    ports:
+      - "11436:80"
+    depends_on:
+      - backend
+
+volumes:
+
+  ollama:

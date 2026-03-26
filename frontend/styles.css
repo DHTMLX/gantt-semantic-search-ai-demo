@@ -1,0 +1,276 @@
+:root {
+    --agent-bg-1: #070708;
+    --agent-bg-2: #18181A;
+    --agent-accent: #8B6F5E;
+    --agent-foreground: #FFF9F7;
+    --agent-border: #1B1B1D;
+    --agent-radius: 12px;
+    --agent-shadow: 0 8px 22px rgba(10, 10, 12, 0.72), 0 6px 20px rgba(139, 111, 94, 0.12), 0 2px 6px rgba(139, 111, 94, 0.56) inset;
+    --agent-font-weight: 600;
+
+    --scroll-thumb: rgba(139, 111, 94, 0.26);
+    --scroll-thumb-hover: rgba(139, 111, 94, 0.36);
+    --scroll-track: rgba(255, 255, 255, 0.02);
+    --scroll-width: 10px;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background-color: var(--agent-bg-1);
+    color: var(--agent-foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#toolbar {
+    width: 100%;
+    background: var(--agent-bg-2);
+    border-bottom: 1px solid var(--agent-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    gap: 16px;
+    padding: 16px 20px;
+    min-height: 70px;
+    flex: 0 0 auto;
+}
+
+#toolbar_title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--agent-foreground);
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+    margin: 0;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+#search_group {
+    display: flex;
+    align-items: center;
+    row-gap: 12px;
+    flex: 0 1 560px;
+    min-width: 0;
+}
+
+#search_input {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(139, 111, 94, 0.35);
+    border-radius: var(--agent-radius);
+    color: var(--agent-foreground);
+    padding: 0 14px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#search_input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--agent-accent);
+    box-shadow: 0 0 0 2px rgba(139, 111, 94, 0.2);
+}
+
+#search_input::placeholder {
+    color: rgba(255, 249, 247, 0.5);
+}
+
+.toolbar_btn {
+    margin-left: 8px;
+    flex: 0 0 auto;
+    padding: 0 18px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--agent-bg-1) 0%, var(--agent-bg-2) 100%);
+    color: var(--agent-foreground);
+    border: 1px solid var(--agent-border);
+    border-radius: var(--agent-radius);
+    cursor: pointer;
+    font-weight: var(--agent-font-weight);
+    font-size: 13px;
+    transition: transform .12s ease, box-shadow .12s ease, background 0.2s;
+    white-space: nowrap;
+}
+
+.toolbar_btn:hover {
+    background: var(--agent-accent);
+    border-color: var(--agent-accent);
+    box-shadow: var(--agent-shadow);
+    transform: translateY(-1px);
+}
+
+.toolbar_btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+#search_status {
+    margin-left: 12px;
+    font-size: 13px;
+    color: rgba(255, 249, 247, 0.5);
+    white-space: normal;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+#search_status.loading {
+    color: var(--agent-accent);
+}
+
+#gantt {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+}
+
+.casual {
+    --dhx-gantt-task-background: #8B6F5E;
+    --dhx-gantt-task-color: rgba(255, 249, 247, 0.6);
+}
+
+.casual_task {
+    --dhx-gantt-task-background: #8B6F5E;
+    --dhx-gantt-task-color: rgba(255, 249, 247, 0.6);
+}
+
+.casual_link {
+    opacity: 0.75 !important;
+}
+
+.highlight {
+    background: linear-gradient(90deg, rgba(139, 111, 94, 0.15), rgba(106, 63, 43, 0.05)) !important;
+    box-shadow: 7px 0 0px -2px var(--agent-accent) inset;
+}
+
+.highlight .gantt_cell {
+    color: var(--agent-foreground) !important;
+    font-weight: bold;
+}
+
+.highlight_task {
+    --dhx-gantt-task-background: #8B6F5E;
+    --dhx-gantt-task-color: rgba(255, 249, 247, 0.6);
+    filter: brightness(1.3) saturate(1.2) !important;
+    box-shadow: 0 0 12px rgba(139, 111, 94, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dimmed {
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+}
+
+.dimmed .gantt_cell {
+    color: rgba(255, 249, 247, 0.35) !important;
+}
+
+.dimmed_task {
+    --dhx-gantt-task-background: #8B6F5E;
+    --dhx-gantt-task-color: rgba(255, 249, 247, 0.6);
+    opacity: 0.3 !important;
+}
+
+.dimmed_link {
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+}
+
+.relevance_bar_wrap {
+    display: inline-block;
+    width: 56px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.relevance_bar_fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--agent-accent), #c4a68a);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+.relevance_label {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--agent-accent);
+    vertical-align: middle;
+}
+
+#gantt::-webkit-scrollbar,
+.gantt_hor_scroll::-webkit-scrollbar,
+.gantt_ver_scroll::-webkit-scrollbar {
+    width: var(--scroll-width);
+    height: var(--scroll-width);
+    background: transparent;
+}
+
+#gantt::-webkit-scrollbar-track,
+.gantt_hor_scroll::-webkit-scrollbar-track,
+.gantt_ver_scroll::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+    border-radius: calc(var(--scroll-width) * 2);
+}
+
+#gantt::-webkit-scrollbar-thumb,
+.gantt_hor_scroll::-webkit-scrollbar-thumb,
+.gantt_ver_scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--scroll-thumb), rgba(139, 111, 94, 0.18));
+    border-radius: calc(var(--scroll-width) * 2);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+#gantt::-webkit-scrollbar-thumb:hover,
+.gantt_hor_scroll::-webkit-scrollbar-thumb:hover,
+.gantt_ver_scroll::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--scroll-thumb-hover), rgba(139, 111, 94, 0.26));
+}
+
+@media (max-width: 1079px) {
+    #toolbar {
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    #toolbar_title,
+    #search_group,
+    #search_status {
+        flex-basis: 100%;
+    }
+
+    #search_group {
+        flex-wrap: wrap;
+    }
+
+    #search_input {
+        flex: 1 1 100%;
+    }
+
+    .toolbar_btn {
+        margin-left: 0;
+    }
+
+    #search_status {
+        margin-left: 0;
+    }
+}

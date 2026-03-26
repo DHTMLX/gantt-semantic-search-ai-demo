@@ -1,0 +1,25 @@
+<html>
+    <head>
+        <title>DHTMLX Gantt Semantic Search</title>
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <div id="toolbar">
+            <h1 id="toolbar_title">DHTMLX Gantt Semantic Search</h1>
+            <div id="search_group">
+                <input type="text" id="search_input" placeholder='Try: "authentication and security", "deployment pipeline", "user interface"'>
+                <button class="toolbar_btn" id="search_button">Search</button>
+                <button class="toolbar_btn" id="clear_button" style="display:none;">Clear</button>
+            </div>
+            <span id="toolbar_status"></span>
+        </div>
+        <div id="gantt"></div>
+
+        <script src="https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js"></script>
+        <script src="./main.js"></script>
+    </body>
+</html>
